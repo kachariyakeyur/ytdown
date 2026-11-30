@@ -27,6 +27,8 @@ def _fetch_info_sync(url: str) -> Dict[str, Any]:
         "skip_download": True,
         "ffmpeg_location": settings.FFMPEG_PATH,
     }
+    if shutil.which("node"):
+        ydl_opts["js_runtimes"] = {"node": {}}
     
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         return ydl.extract_info(url, download=False)

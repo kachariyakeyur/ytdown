@@ -1,0 +1,22 @@
+{
+  "name": "ytdown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Next-Gen YouTube & Shorts Media Extractor",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "build:cf": "npm --prefix frontend run build:cf",
+    "deploy:cf": "npm --prefix frontend run build:cf && npx wrangler pages deploy frontend/out --project-name=ytdown",
+    "start": "npm --prefix frontend run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

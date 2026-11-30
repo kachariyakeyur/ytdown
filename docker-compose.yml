@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ytdown-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MAX_DURATION_SECONDS=7200
+      - MAX_CONCURRENT_JOBS=5
+      - INFO_CACHE_TTL_SECONDS=600
+      - TEMP_FILE_TTL_SECONDS=900
+      - RATE_LIMIT_INFO=30/minute
+      - RATE_LIMIT_DOWNLOAD=20/minute
+    volumes:
+      - ytdown_downloads:/app/downloads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ytdown-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  ytdown_downloads:

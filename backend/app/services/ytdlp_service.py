@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import shutil
 from typing import Dict, Any
 from cachetools import TTLCache
 import yt_dlp

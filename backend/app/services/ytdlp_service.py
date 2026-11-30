@@ -27,6 +27,11 @@ def _fetch_info_sync(url: str) -> Dict[str, Any]:
         "socket_timeout": 15,
         "skip_download": True,
         "ffmpeg_location": settings.FFMPEG_PATH,
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["tv", "web_creator", "mweb", "android"]
+            }
+        },
     }
     if shutil.which("node"):
         ydl_opts["js_runtimes"] = {"node": {}}

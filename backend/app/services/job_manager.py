@@ -171,6 +171,11 @@ class JobManager:
             "no_warnings": True,
             "noplaylist": True,
             "restrictfilenames": False,
+            "extractor_args": {
+                "youtube": {
+                    "player_client": ["tv", "web_creator", "mweb", "android"]
+                }
+            },
         }
 
         # Enable Node for JS challenge solving if present
